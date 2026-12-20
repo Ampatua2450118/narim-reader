@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bg: #0b0d12;
+  --color-bg-2: #121620;
+  --color-card: #181d29;
+  --color-accent: #8b5cf6;
+  --color-accent-2: #06b6d4;
+  --color-fg: #f8fafc;
+  --color-muted: #94a3b8;
+}
+body { background: var(--color-bg); color: var(--color-fg); }
