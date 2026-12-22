@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-  // Tighten once real source hosts are known (never allow "**").
+  poweredByHeader: false,
+  // Add each real cover host here (never "**").
   images: { remotePatterns: [{ protocol: "https", hostname: "picsum.photos" }] },
   async headers() {
     return [{
@@ -12,6 +13,8 @@ const config: NextConfig = {
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+        // Conservative CSP subset; script-src is intentionally not set (needs nonce work + testing).
+        { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
       ],
     }];
   },
